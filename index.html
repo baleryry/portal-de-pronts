@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- SEO básico -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Diálogo y Desarrollo: análisis político, ambiental y social del Perú. Artículos, investigaciones, podcasts y reportajes multimedia.">
+    <meta name="author" content="Diálogo y Desarrollo">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Diálogo y Desarrollo | Análisis para el desarrollo sostenible">
+    <meta property="og:description"
+          content="Artículos, investigaciones y conversaciones sobre política y medio ambiente en el Perú.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.dialogoydesarrollo.pe/">
+
+    <title>Diálogo y Desarrollo | Análisis para el desarrollo sostenible</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#1a472a',
+                        navy: '#0f3460',
+                        bone: '#faf9f6',
+                        dark: '#2d2d2d',
+                        terracotta: '#c75b39'
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS personalizado -->
+    <style>
+        /*
+        =====================================================
+        ESTILOS GENERALES
+        =====================================================
+        */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f6;
+            color: #2d2d2d;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /*
+        Evita problemas de accesibilidad al navegar
+        mediante teclado.
+        */
+
+        :focus-visible {
+            outline: 3px solid #c75b39;
+            outline-offset: 4px;
+        }
+
+        /*
+        =====================================================
+        ANIMACIONES
+        =====================================================
+        */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /*
+        =====================================================
+        HEADER
+        =====================================================
+        */
+
+        .header-scrolled {
+            background-color: rgba(250, 249, 246, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /*
+        =====================================================
+        HERO
+        =====================================================
+        */
+
+        .hero {
+            min-height: 90vh;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15, 52, 96, 0.92) 0%,
+                    rgba(26, 71, 42, 0.78) 50%,
+                    rgba(26, 71, 42, 0.42) 100%
+                ),
+                url("https://images.unsplash.com/photo-1531835551805-16d864c8d311?auto=format&fit=crop&w=2000&q=85")
+                center/cover no-repeat;
+        }
+
+        /*
+        =====================================================
+        TARJETAS
+        =====================================================
+        */
+
+        .article-card {
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .article-image {
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image {
+            transform: scale(1.05);
+        }
+
+        /*
+        =====================================================
+        REPORTAJES
+        =====================================================
+        */
+
+        .reportaje-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reportaje-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .reportaje-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .reportaje-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .reportaje-card:hover .reportaje-overlay {
+            opacity: 1;
+        }
+
+        /*
+        =====================================================
+        BOTONES
+        =====================================================
+        */
+
+        .btn-primary {
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /*
+        =====================================================
+        MENÚ MÓVIL
+        =====================================================
+        */
+
+        .mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition:
+                max-height 0.4s ease,
+                opacity 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .hamburger-line {
+            transition:
+                transform 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+        .hamburger.active .line-1 {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active .line-2 {
+            opacity: 0;
+        }
+
+        .hamburger.active .line-3 {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /*
+        =====================================================
+        RESPETO POR REDUCCIÓN DE MOVIMIENTO
+        =====================================================
+        */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER / NAVEGACIÓN
+===================================================== -->
+
+<header id="header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+
+    <nav class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8"
+         aria-label="Navegación principal">
+
+        <div class="h-20 flex items-center justify-between">
+
+            <!-- LOGO -->
+            <a href="#inicio"
+               class="flex items-center gap-3 text-white header-logo"
+               aria-label="Diálogo y Desarrollo - Inicio">
+
+                <div class="w-10 h-10 rounded-full bg-terracotta
+                            flex items-center justify-center
+                            font-display font-bold text-white text-lg">
+
+                    D
+                </div>
+
+                <div>
+                    <span class="block font-display text-lg sm:text-xl font-bold">
+                        Diálogo y Desarrollo
+                    </span>
+
+                    <span class="hidden sm:block text-xs opacity-80 tracking-wide">
+                        Análisis para el Perú
+                    </span>
+                </div>
+
+            </a>
+
+            <!-- MENÚ DESKTOP -->
+            <div class="hidden lg:flex items-center gap-7">
+
+                <a href="#inicio"
+                   class="text-sm font-medium text-white hover:text-terracotta transition">
+                    Inicio
+                </a>
+
+                <a href="#actualidad"
+                   class="text-sm font-medium text-white hover:text-terracotta transition">
+                    Actualidad
+                </a>
+
+                <a href="#podcasts"
+                   class="text-sm font-medium text-white hover:text-terracotta transition">
+                    Podcasts
+                </a>
+
+                <a href="#reportajes"
+                   class="text-sm font-medium text-white hover:text-terracotta transition">
+                    Reportajes
+                </a>
+
+                <a href="#nosotros"
+                   class="text-sm font-medium text-white hover:text-terracotta transition">
+                    Sobre Nosotros
+                </a>
+
+                <a href="#contacto"
+                   class="text-sm font-medium text-white hover:text-terracotta transition">
+                    Contacto
+                </a>
+
+                <!-- Búsqueda visual -->
+                <button type="button"
+                        onclick="mostrarBusqueda()"
+                        class="w-10 h-10 rounded-full border border-white/40
+                               flex items-center justify-center
+                               text-white hover:bg-white/10 transition"
+                        aria-label="Abrir búsqueda">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-5 h-5"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="m21 21-4.35-4.35m2.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <!-- BOTÓN HAMBURGUESA -->
+            <button id="hamburger"
+                    class="hamburger lg:hidden w-11 h-11 flex flex-col
+                           items-center justify-center gap-1.5
+                           text-white"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu">
+
+                <span class="hamburger-line line-1 block w-7 h-0.5 bg-current"></span>
+                <span class="hamburger-line line-2 block w-7 h-0.5 bg-current"></span>
+                <span class="hamburger-line line-3 block w-7 h-0.5 bg-current"></span>
+
+            </button>
+
+        </div>
+
+        <!-- MENÚ MÓVIL -->
+        <div id="mobile-menu"
+             class="mobile-menu lg:hidden">
+
+            <div class="bg-white rounded-2xl shadow-xl p-5 mb-5">
+
+                <div class="flex flex-col gap-1">
+
+                    <a href="#inicio"
+                       class="mobile-link px-4 py-3 rounded-lg hover:bg-gray-100
+                              text-dark font-medium">
+                        Inicio
+                    </a>
+
+                    <a href="#actualidad"
+                       class="mobile-link px-4 py-3 rounded-lg hover:bg-gray-100
+                              text-dark font-medium">
+                        Actualidad
+                    </a>
+
+                    <a href="#podcasts"
+                       class="mobile-link px-4 py-3 rounded-lg hover:bg-gray-100
+                              text-dark font-medium">
+                        Podcasts
+                    </a>
+
+                    <a href="#reportajes"
+                       class="mobile-link px-4 py-3 rounded-lg hover:bg-gray-100
+                              text-dark font-medium">
+                        Reportajes
+                    </a>
+
+                    <a href="#nosotros"
+                       class="mobile-link px-4 py-3 rounded-lg hover:bg-gray-100
+                              text-dark font-medium">
+                        Sobre Nosotros
+                    </a>
+
+                    <a href="#contacto"
+                       class="mobile-link px-4 py-3 rounded-lg hover:bg-gray-100
+                              text-dark font-medium">
+                        Contacto
+                    </a>
+
+                    <button onclick="mostrarBusqueda()"
+                            class="text-left px-4 py-3 rounded-lg
+                                   hover:bg-gray-100 text-dark font-medium">
+
+                        🔎 Buscar contenido
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- =====================================================
+     MODAL DE BÚSQUEDA
+===================================================== -->
+
+<div id="searchModal"
+     class="fixed inset-0 z-[100] bg-black/60 hidden
+            items-center justify-center px-5">
+
+    <div class="bg-white rounded-2xl max-w-xl w-full p-7 shadow-2xl">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h2 class="text-2xl font-display font-bold text-navy">
+                Buscar contenido
+            </h2>
+
+            <button onclick="cerrarBusqueda()"
+                    class="text-gray-500 hover:text-dark text-2xl"
+                    aria-label="Cerrar búsqueda">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="flex gap-2">
+
+            <input type="search"
+                   placeholder="Escribe una palabra clave..."
+                   class="flex-1 border border-gray-300 rounded-lg px-4 py-3
+                          focus:border-terracotta focus:outline-none"
+                   aria-label="Buscar contenido">
+
+            <button onclick="alert('La búsqueda estará disponible próximamente.')"
+                    class="bg-terracotta text-white px-5 rounded-lg
+                           hover:bg-[#aa4d30] transition">
+
+                Buscar
+
+            </button>
+
+        </div>
+
+        <p class="text-sm text-gray-500 mt-4">
+            Función de búsqueda en desarrollo.
+        </p>
+
+    </div>
+</div>
+
+
+<main>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section id="inicio"
+         class="hero flex items-center relative">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pt-24">
+
+        <div class="max-w-3xl text-white animate-fade-up">
+
+            <span class="inline-block border border-white/40
+                         rounded-full px-4 py-2 text-sm mb-6">
+
+                Análisis político y ambiental del Perú
+
+            </span>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl
+                       font-bold leading-tight mb-6">
+
+                Análisis para el
+                <span class="text-terracotta">
+                    desarrollo sostenible
+                </span>
+
+            </h1>
+
+            <p class="text-lg sm:text-xl text-white/90
+                      max-w-2xl leading-relaxed mb-9">
+
+                Artículos, investigaciones y conversaciones sobre
+                política y medio ambiente en el Perú.
+
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+
+                <a href="#actualidad"
+                   class="btn-primary inline-flex items-center justify-center
+                          bg-terracotta hover:bg-[#aa4d30]
+                          text-white px-7 py-4 rounded-lg
+                          font-semibold">
+
+                    Explorar contenido
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="w-5 h-5 ml-2"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M17 8l4 4m0 0-4 4m4-4H3"/>
+
+                    </svg>
+
+                </a>
+
+                <a href="#nosotros"
+                   class="inline-flex items-center justify-center
+                          border border-white/60 hover:bg-white/10
+                          text-white px-7 py-4 rounded-lg
+                          font-semibold transition">
+
+                    Conócenos
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRODUCCIÓN
+===================================================== -->
+
+<section id="nosotros"
+         class="py-20 bg-bone">
+
+    <div class="max-w-4xl mx-auto px-5 text-center">
+
+        <span class="text-terracotta font-semibold uppercase
+                     tracking-widest text-sm">
+
+            Nuestra mirada
+
+        </span>
+
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl
+                   font-bold text-navy mt-3 mb-6">
+
+            Información para comprender el Perú
+
+        </h2>
+
+        <p class="text-gray-600 text-lg leading-relaxed">
+
+            En Diálogo y Desarrollo generamos y difundimos análisis
+            independientes sobre los principales desafíos políticos,
+            sociales y ambientales del Perú, promoviendo una ciudadanía
+            informada y un debate público basado en evidencia.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ÚLTIMAS PUBLICACIONES
+===================================================== -->
+
+<section id="actualidad"
+         class="py-20 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <!-- Encabezado -->
+
+        <div class="flex flex-col md:flex-row
+                    md:items-end md:justify-between mb-12">
+
+            <div>
+
+                <span class="text-terracotta font-semibold
+                             uppercase tracking-widest text-sm">
+
+                    Actualidad
+
+                </span>
+
+                <h2 class="text-4xl sm:text-5xl
+                           font-bold text-navy mt-2">
+
+                    Últimas publicaciones
+
+                </h2>
+
+            </div>
+
+            <a href="#"
+               onclick="alert('Sección completa próximamente.'); return false;"
+               class="mt-5 md:mt-0 text-forest font-semibold
+                      hover:text-terracotta transition">
+
+                Ver todas las publicaciones →
+
+            </a>
+
+        </div>
+
+
+        <!-- GRID -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+            <!-- ARTÍCULO 1 -->
+
+            <article class="article-card bg-bone rounded-2xl overflow-hidden">
+
+                <div class="h-56 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"
+                         alt="Paisaje de actividad minera en los Andes peruanos"
+                         loading="lazy"
+                         class="article-image w-full h-full object-cover">
+
+                </div>
+
+                <div class="p-6">
+
+                    <span class="inline-block bg-terracotta/10
+                                 text-terracotta px-3 py-1
+                                 rounded-full text-xs font-bold">
+
+                        MINERÍA
+
+                    </span>
+
+                    <h3 class="text-xl font-bold text-navy mt-4 mb-3">
+
+                        Minería y desarrollo territorial:
+                        los desafíos pendientes del Perú
+
+                    </h3>
+
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">
+
+                        Una mirada a los desafíos que enfrenta el sector
+                        minero para generar valor sostenible en las regiones.
+
+                    </p>
+
+                    <div class="flex items-center justify-between
+                                text-xs text-gray-500">
+
+                        <span>Redacción D&D</span>
+                        <span>12 ago. 2026 · 6 min</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTÍCULO 2 -->
+
+            <article class="article-card bg-bone rounded-2xl overflow-hidden">
+
+                <div class="h-56 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80"
+                         alt="Bosque amazónico representando la deforestación en la Amazonía peruana"
+                         loading="lazy"
+                         class="article-image w-full h-full object-cover">
+
+                </div>
+
+                <div class="p-6">
+
+                    <span class="inline-block bg-forest/10
+                                 text-forest px-3 py-1
+                                 rounded-full text-xs font-bold">
+
+                        AMBIENTE
+
+                    </span>
+
+                    <h3 class="text-xl font-bold text-navy mt-4 mb-3">
+
+                        Deforestación amazónica:
+                        qué está ocurriendo en nuestros bosques
+
+                    </h3>
+
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">
+
+                        Actividades económicas, expansión territorial
+                        y políticas públicas frente a la pérdida de bosques.
+
+                    </p>
+
+                    <div class="flex items-center justify-between
+                                text-xs text-gray-500">
+
+                        <span>Equipo Ambiental</span>
+                        <span>10 ago. 2026 · 8 min</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTÍCULO 3 -->
+
+            <article class="article-card bg-bone rounded-2xl overflow-hidden">
+
+                <div class="h-56 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
+                         alt="Edificio institucional relacionado con la reforma política peruana"
+                         loading="lazy"
+                         class="article-image w-full h-full object-cover">
+
+                </div>
+
+                <div class="p-6">
+
+                    <span class="inline-block bg-navy/10
+                                 text-navy px-3 py-1
+                                 rounded-full text-xs font-bold">
+
+                        POLÍTICA
+
+                    </span>
+
+                    <h3 class="text-xl font-bold text-navy mt-4 mb-3">
+
+                        Reforma política:
+                        entre las instituciones y la ciudadanía
+
+                    </h3>
+
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">
+
+                        ¿Qué cambios necesita el sistema político peruano
+                        para recuperar la confianza ciudadana?
+
+                    </p>
+
+                    <div class="flex items-center justify-between
+                                text-xs text-gray-500">
+
+                        <span>Área de Investigación</span>
+                        <span>08 ago. 2026 · 7 min</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTÍCULO 4 -->
+
+            <article class="article-card bg-bone rounded-2xl overflow-hidden">
+
+                <div class="h-56 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=80"
+                         alt="Paneles solares representando transición energética"
+                         loading="lazy"
+                         class="article-image w-full h-full object-cover">
+
+                </div>
+
+                <div class="p-6">
+
+                    <span class="inline-block bg-terracotta/10
+                                 text-terracotta px-3 py-1
+                                 rounded-full text-xs font-bold">
+
+                        DESARROLLO
+
+                    </span>
+
+                    <h3 class="text-xl font-bold text-navy mt-4 mb-3">
+
+                        Transición energética y futuro sostenible
+                        para el Perú
+
+                    </h3>
+
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">
+
+                        Las oportunidades del país frente al crecimiento
+                        de las energías renovables y la transición energética.
+
+                    </p>
+
+                    <div class="flex items-center justify-between
+                                text-xs text-gray-500">
+
+                        <span>Investigación D&D</span>
+                        <span>05 ago. 2026 · 5 min</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTÍCULO 5 -->
+
+            <article class="article-card bg-bone rounded-2xl overflow-hidden">
+
+                <div class="h-56 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80"
+                         alt="Personas participando en una actividad comunitaria"
+                         loading="lazy"
+                         class="article-image w-full h-full object-cover">
+
+                </div>
+
+                <div class="p-6">
+
+                    <span class="inline-block bg-forest/10
+                                 text-forest px-3 py-1
+                                 rounded-full text-xs font-bold">
+
+                        SOCIEDAD
+
+                    </span>
+
+                    <h3 class="text-xl font-bold text-navy mt-4 mb-3">
+
+                        Participación ciudadana y decisiones
+                        que transforman territorios
+
+                    </h3>
+
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">
+
+                        El papel de las comunidades en la construcción
+                        de políticas públicas más representativas.
+
+                    </p>
+
+                    <div class="flex items-center justify-between
+                                text-xs text-gray-500">
+
+                        <span>María Valdivia</span>
+                        <span>02 ago. 2026 · 6 min</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTÍCULO 6 -->
+
+            <article class="article-card bg-bone rounded-2xl overflow-hidden">
+
+                <div class="h-56 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=900&q=80"
+                         alt="Ciudad peruana y crecimiento urbano"
+                         loading="lazy"
+                         class="article-image w-full h-full object-cover">
+
+                </div>
+
+                <div class="p-6">
+
+                    <span class="inline-block bg-navy/10
+                                 text-navy px-3 py-1
+                                 rounded-full text-xs font-bold">
+
+                        CIUDAD
+
+                    </span>
+
+                    <h3 class="text-xl font-bold text-navy mt-4 mb-3">
+
+                        Ciudades peruanas frente al crecimiento
+                        urbano acelerado
+
+                    </h3>
+
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">
+
+                        Planificación urbana, servicios públicos y
+                        sostenibilidad en las principales ciudades del país.
+
+                    </p>
+
+                    <div class="flex items-center justify-between
+                                text-xs text-gray-500">
+
+                        <span>Observatorio Urbano</span>
+                        <span>29 jul. 2026 · 9 min</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PODCAST
+===================================================== -->
+
+<section id="podcasts"
+         class="py-20 bg-navy text-white">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-3 gap-12 items-start">
+
+            <!-- Introducción -->
+
+            <div>
+
+                <span class="text-terracotta font-semibold
+                             uppercase tracking-widest text-sm">
+
+                    Diálogos
+
+                </span>
+
+                <h2 class="text-4xl sm:text-5xl
+                           font-bold mt-2 mb-5">
+
+                    Podcast
+
+                </h2>
+
+                <p class="text-white/70 leading-relaxed mb-7">
+
+                    Conversaciones con especialistas, investigadores
+                    y protagonistas de los principales debates
+                    del Perú.
+
+                </p>
+
+                <button onclick="alert('Próximamente podrás explorar todos los episodios.')"
+                        class="border border-white/30
+                               px-5 py-3 rounded-lg
+                               hover:bg-white/10 transition">
+
+                    Ver todos los episodios
+
+                </button>
+
+            </div>
+
+
+            <!-- Episodios -->
+
+            <div class="lg:col-span-2 space-y-5">
+
+
+                <!-- EPISODIO 1 -->
+
+                <article class="bg-white/10 border border-white/10
+                                rounded-2xl p-6
+                                hover:bg-white/15 transition">
+
+                    <div class="flex gap-5">
+
+                        <div class="hidden sm:flex w-14 h-14 shrink-0
+                                    rounded-full bg-terracotta
+                                    items-center justify-center">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="currentColor"
+                                 viewBox="0 0 24 24">
+
+                                <path d="M8 5v14l11-7z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="flex-1">
+
+                            <div class="flex flex-wrap gap-3
+                                        text-xs text-white/50 mb-2">
+
+                                <span>EPISODIO 01</span>
+                                <span>•</span>
+                                <span>32 min</span>
+
+                            </div>
+
+                            <h3 class="text-xl font-display font-bold mb-2">
+
+                                El futuro de la Amazonía peruana
+
+                            </h3>
+
+                            <p class="text-white/65 text-sm mb-4">
+
+                                Una conversación sobre conservación,
+                                economía y desarrollo amazónico.
+
+                            </p>
+
+                            <button onclick="escucharPodcast('El futuro de la Amazonía peruana')"
+                                    class="text-terracotta font-semibold
+                                           text-sm hover:text-white transition">
+
+                                ▶ Escuchar episodio
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EPISODIO 2 -->
+
+                <article class="bg-white/10 border border-white/10
+                                rounded-2xl p-6
+                                hover:bg-white/15 transition">
+
+                    <div class="flex gap-5">
+
+                        <div class="hidden sm:flex w-14 h-14 shrink-0
+                                    rounded-full bg-forest
+                                    items-center justify-center">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="currentColor"
+                                 viewBox="0 0 24 24">
+
+                                <path d="M8 5v14l11-7z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="flex-1">
+
+                            <div class="flex flex-wrap gap-3
+                                        text-xs text-white/50 mb-2">
+
+                                <span>EPISODIO 02</span>
+                                <span>•</span>
+                                <span>27 min</span>
+
+                            </div>
+
+                            <h3 class="text-xl font-display font-bold mb-2">
+
+                                ¿Hacia dónde va la política peruana?
+
+                            </h3>
+
+                            <p class="text-white/65 text-sm mb-4">
+
+                                Especialistas analizan las transformaciones
+                                del sistema político nacional.
+
+                            </p>
+
+                            <button onclick="escucharPodcast('¿Hacia dónde va la política peruana?')"
+                                    class="text-terracotta font-semibold
+                                           text-sm hover:text-white transition">
+
+                                ▶ Escuchar episodio
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EPISODIO 3 -->
+
+                <article class="bg-white/10 border border-white/10
+                                rounded-2xl p-6
+                                hover:bg-white/15 transition">
+
+                    <div class="flex gap-5">
+
+                        <div class="hidden sm:flex w-14 h-14 shrink-0
+                                    rounded-full bg-terracotta
+                                    items-center justify-center">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-6 h-6"
+                                 fill="currentColor"
+                                 viewBox="0 0 24 24">
+
+                                <path d="M8 5v14l11-7z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="flex-1">
+
+                            <div class="flex flex-wrap gap-3
+                                        text-xs text-white/50 mb-2">
+
+                                <span>EPISODIO 03</span>
+                                <span>•</span>
+                                <span>41 min</span>
+
+                            </div>
+
+                            <h3 class="text-xl font-display font-bold mb-2">
+
+                                Minería, territorio y diálogo social
+
+                            </h3>
+
+                            <p class="text-white/65 text-sm mb-4">
+
+                                Los retos del diálogo entre empresas,
+                                Estado y comunidades.
+
+                            </p>
+
+                            <button onclick="escucharPodcast('Minería, territorio y diálogo social')"
+                                    class="text-terracotta font-semibold
+                                           text-sm hover:text-white transition">
+
+                                ▶ Escuchar episodio
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REPORTAJES MULTIMEDIA
+===================================================== -->
+
+<section id="reportajes"
+         class="py-20 bg-bone">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="mb-12">
+
+            <span class="text-terracotta font-semibold
+                         uppercase tracking-widest text-sm">
+
+                Especiales
+
+            </span>
+
+            <h2 class="text-4xl sm:text-5xl
+                       font-bold text-navy mt-2">
+
+                Reportajes multimedia
+
+            </h2>
+
+            <p class="text-gray-600 max-w-2xl mt-4">
+
+                Historias visuales para comprender los territorios,
+                sus comunidades y los desafíos que enfrenta el Perú.
+
+            </p>
+
+        </div>
+
+
+        <!-- GRID -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+                    gap-5">
+
+
+            <article class="reportaje-card rounded-2xl h-80">
+
+                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=80"
+                     alt="Paisaje de los Andes peruanos"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+
+                <div class="reportaje-overlay absolute inset-0
+                            bg-gradient-to-t from-black/90
+                            via-black/30 to-transparent
+                            flex items-end p-6">
+
+                    <div class="text-white">
+
+                        <span class="text-xs text-terracotta font-bold">
+                            TERRITORIO
+                        </span>
+
+                        <h3 class="text-2xl font-display font-bold mt-1">
+                            Los Andes que cambian
+                        </h3>
+
+                        <p class="text-sm text-white/70 mt-2">
+                            Transformaciones sociales y ambientales
+                            en las comunidades altoandinas.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="reportaje-card rounded-2xl h-80">
+
+                <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80"
+                     alt="Bosque tropical de la Amazonía"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+
+                <div class="reportaje-overlay absolute inset-0
+                            bg-gradient-to-t from-black/90
+                            via-black/30 to-transparent
+                            flex items-end p-6">
+
+                    <div class="text-white">
+
+                        <span class="text-xs text-terracotta font-bold">
+                            AMAZONÍA
+                        </span>
+
+                        <h3 class="text-2xl font-display font-bold mt-1">
+                            Guardianes del bosque
+                        </h3>
+
+                        <p class="text-sm text-white/70 mt-2">
+                            Comunidades que protegen la biodiversidad
+                            de nuestra Amazonía.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="reportaje-card rounded-2xl h-80">
+
+                <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80"
+                     alt="Paisaje natural peruano"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+
+                <div class="reportaje-overlay absolute inset-0
+                            bg-gradient-to-t from-black/90
+                            via-black/30 to-transparent
+                            flex items-end p-6">
+
+                    <div class="text-white">
+
+                        <span class="text-xs text-terracotta font-bold">
+                            AMBIENTE
+                        </span>
+
+                        <h3 class="text-2xl font-display font-bold mt-1">
+                            Agua para el futuro
+                        </h3>
+
+                        <p class="text-sm text-white/70 mt-2">
+                            El desafío de garantizar recursos hídricos
+                            para las próximas generaciones.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="reportaje-card rounded-2xl h-80">
+
+                <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80"
+                     alt="Vegetación de la selva peruana"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+
+                <div class="reportaje-overlay absolute inset-0
+                            bg-gradient-to-t from-black/90
+                            via-black/30 to-transparent
+                            flex items-end p-6">
+
+                    <div class="text-white">
+
+                        <span class="text-xs text-terracotta font-bold">
+                            INVESTIGACIÓN
+                        </span>
+
+                        <h3 class="text-2xl font-display font-bold mt-1">
+                            Fronteras de la conservación
+                        </h3>
+
+                        <p class="text-sm text-white/70 mt-2">
+                            Biodiversidad y nuevas estrategias
+                            de conservación territorial.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="reportaje-card rounded-2xl h-80">
+
+                <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1000&q=80"
+                     alt="Paisaje rural y montañoso"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+
+                <div class="reportaje-overlay absolute inset-0
+                            bg-gradient-to-t from-black/90
+                            via-black/30 to-transparent
+                            flex items-end p-6">
+
+                    <div class="text-white">
+
+                        <span class="text-xs text-terracotta font-bold">
+                            COMUNIDADES
+                        </span>
+
+                        <h3 class="text-2xl font-display font-bold mt-1">
+                            Voces del territorio
+                        </h3>
+
+                        <p class="text-sm text-white/70 mt-2">
+                            Historias de ciudadanos que construyen
+                            nuevas formas de desarrollo.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="reportaje-card rounded-2xl h-80">
+
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
+                     alt="Montañas peruanas"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+
+                <div class="reportaje-overlay absolute inset-0
+                            bg-gradient-to-t from-black/90
+                            via-black/30 to-transparent
+                            flex items-end p-6">
+
+                    <div class="text-white">
+
+                        <span class="text-xs text-terracotta font-bold">
+                            FUTURO
+                        </span>
+
+                        <h3 class="text-2xl font-display font-bold mt-1">
+                            Perú sostenible
+                        </h3>
+
+                        <p class="text-sm text-white/70 mt-2">
+                            Una mirada a las oportunidades para
+                            construir un desarrollo sostenible.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LLAMADO A LA ACCIÓN
+===================================================== -->
+
+<section class="py-20 bg-forest text-white">
+
+    <div class="max-w-4xl mx-auto px-5 text-center">
+
+        <span class="text-terracotta uppercase
+                     tracking-widest text-sm font-bold">
+
+            Participa del diálogo
+
+        </span>
+
+        <h2 class="text-4xl sm:text-5xl
+                   font-display font-bold mt-3 mb-5">
+
+            El conocimiento también transforma
+
+        </h2>
+
+        <p class="text-white/75 max-w-2xl mx-auto mb-8">
+
+            Recibe nuestras publicaciones, investigaciones y
+            conversaciones directamente en tu correo.
+
+        </p>
+
+        <form onsubmit="suscribirse(event)"
+              class="max-w-xl mx-auto flex flex-col sm:flex-row gap-3">
+
+            <label for="email-newsletter"
+                   class="sr-only">
+                Correo electrónico
+            </label>
+
+            <input id="email-newsletter"
+                   type="email"
+                   required
+                   placeholder="Tu correo electrónico"
+                   class="flex-1 px-5 py-4 rounded-lg
+                          text-dark focus:outline-none
+                          focus:ring-2 focus:ring-terracotta">
+
+            <button type="submit"
+                    class="bg-terracotta hover:bg-[#aa4d30]
+                           px-7 py-4 rounded-lg font-bold
+                           transition">
+
+                Suscribirme
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer id="contacto"
+        class="bg-[#17251c] text-white">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8
+                py-16">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2
+                    lg:grid-cols-4 gap-10">
+
+
+            <!-- COLUMNA 1 -->
+
+            <div>
+
+                <div class="flex items-center gap-3 mb-5">
+
+                    <div class="w-10 h-10 rounded-full
+                                bg-terracotta
+                                flex items-center justify-center
+                                font-display font-bold">
+
+                        D
+
+                    </div>
+
+                    <span class="font-display text-xl font-bold">
+
+                        Diálogo y Desarrollo
+
+                    </span>
+
+                </div>
+
+                <p class="text-white/60 text-sm leading-relaxed">
+
+                    Organización dedicada al análisis independiente
+                    de los desafíos políticos, sociales y ambientales
+                    del Perú.
+
+                </p>
+
+            </div>
+
+
+            <!-- COLUMNA 2 -->
+
+            <div>
+
+                <h3 class="font-display text-lg font-bold mb-5">
+                    Enlaces rápidos
+                </h3>
+
+                <ul class="space-y-3 text-sm text-white/60">
+
+                    <li>
+                        <a href="#inicio"
+                           class="hover:text-white transition">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#actualidad"
+                           class="hover:text-white transition">
+                            Actualidad
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#podcasts"
+                           class="hover:text-white transition">
+                            Podcasts
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#reportajes"
+                           class="hover:text-white transition">
+                            Reportajes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#nosotros"
+                           class="hover:text-white transition">
+                            Sobre Nosotros
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COLUMNA 3 -->
+
+            <div>
+
+                <h3 class="font-display text-lg font-bold mb-5">
+                    Categorías
+                </h3>
+
+                <ul class="space-y-3 text-sm text-white/60">
+
+                    <li>
+                        <a href="#actualidad"
+                           class="hover:text-white transition">
+                            Política
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#actualidad"
+                           class="hover:text-white transition">
+                            Medio ambiente
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#actualidad"
+                           class="hover:text-white transition">
+                            Minería
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#actualidad"
+                           class="hover:text-white transition">
+                            Sociedad
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#actualidad"
+                           class="hover:text-white transition">
+                            Desarrollo sostenible
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COLUMNA 4 -->
+
+            <div>
+
+                <h3 class="font-display text-lg font-bold mb-5">
+                    Síguenos
+                </h3>
+
+                <!-- Redes sociales -->
+
+                <div class="flex gap-3 mb-7">
+
+                    <a href="#"
+                       aria-label="Facebook"
+                       onclick="redSocial('Facebook'); return false;"
+                       class="w-10 h-10 rounded-full
+                              bg-white/10 flex items-center
+                              justify-center hover:bg-terracotta
+                              transition">
+
+                        f
+
+                    </a>
+
+                    <a href="#"
+                       aria-label="Instagram"
+                       onclick="redSocial('Instagram'); return false;"
+                       class="w-10 h-10 rounded-full
+                              bg-white/10 flex items-center
+                              justify-center hover:bg-terracotta
+                              transition">
+
+                        ◎
+
+                    </a>
+
+                    <a href="#"
+                       aria-label="YouTube"
+                       onclick="redSocial('YouTube'); return false;"
+                       class="w-10 h-10 rounded-full
+                              bg-white/10 flex items-center
+                              justify-center hover:bg-terracotta
+                              transition">
+
+                        ▶
+
+                    </a>
+
+                    <a href="#"
+                       aria-label="LinkedIn"
+                       onclick="redSocial('LinkedIn'); return false;"
+                       class="w-10 h-10 rounded-full
+                              bg-white/10 flex items-center
+                              justify-center hover:bg-terracotta
+                              transition">
+
+                        in
+
+                    </a>
+
+                </div>
+
+                <p class="text-sm text-white/50 mb-3">
+                    ¿Quieres mantenerte informado?
+                </p>
+
+                <button onclick="document.getElementById('email-newsletter').focus(); window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});"
+                        class="text-terracotta font-semibold text-sm">
+
+                    Suscríbete al newsletter →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="border-t border-white/10 mt-12 pt-7
+                    flex flex-col md:flex-row
+                    justify-between gap-3
+                    text-sm text-white/40">
+
+            <p>
+                © 2026 Diálogo y Desarrollo.
+                Todos los derechos reservados.
+            </p>
+
+            <p>
+                Análisis independiente para un Perú sostenible.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT VANILLA
+===================================================== -->
+
+<script>
+
+    /*
+    =====================================================
+    MENÚ HAMBURGUESA
+    =====================================================
+    */
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+
+        const activo = hamburger.classList.toggle('active');
+
+        mobileMenu.classList.toggle('active');
+
+        hamburger.setAttribute(
+            'aria-expanded',
+            activo
+        );
+
+        hamburger.setAttribute(
+            'aria-label',
+            activo ? 'Cerrar menú' : 'Abrir menú'
+        );
+
+    });
+
+
+    /*
+    =====================================================
+    CERRAR MENÚ MÓVIL AL SELECCIONAR UNA OPCIÓN
+    =====================================================
+    */
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            hamburger.classList.remove('active');
+
+            mobileMenu.classList.remove('active');
+
+            hamburger.setAttribute(
+                'aria-expanded',
+                'false'
+            );
+
+            hamburger.setAttribute(
+                'aria-label',
+                'Abrir menú'
+            );
+
+        });
+
+    });
+
+
+    /*
+    =====================================================
+    HEADER DINÁMICO AL HACER SCROLL
+    =====================================================
+    */
+
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+
+        if (window.scrollY > 50) {
+
+            header.classList.add('header-scrolled');
+
+            document.querySelectorAll('.header-logo, #header a').forEach(element => {
+
+                element.classList.remove('text-white');
+
+                element.classList.add('text-dark');
+
+            });
+
+            hamburger.classList.remove('text-white');
+            hamburger.classList.add('text-dark');
+
+        } else {
+
+            header.classList.remove('header-scrolled');
+
+            document.querySelectorAll('.header-logo, #header a').forEach(element => {
+
+                element.classList.remove('text-dark');
+
+                element.classList.add('text-white');
+
+            });
+
+            hamburger.classList.remove('text-dark');
+            hamburger.classList.add('text-white');
+
+        }
+
+    });
+
+
+    /*
+    =====================================================
+    MODAL DE BÚSQUEDA
+    =====================================================
+    */
+
+    const searchModal = document.getElementById('searchModal');
+
+    function mostrarBusqueda() {
+
+        searchModal.classList.remove('hidden');
+
+        searchModal.classList.add('flex');
+
+        const input = searchModal.querySelector('input');
+
+        setTimeout(() => {
+            input.focus();
+        }, 100);
+
+    }
+
+    function cerrarBusqueda() {
+
+        searchModal.classList.remove('flex');
+
+        searchModal.classList.add('hidden');
+
+    }
+
+    searchModal.addEventListener('click', (event) => {
+
+        if (event.target === searchModal) {
+
+            cerrarBusqueda();
+
+        }
+
+    });
+
+
+    /*
+    =====================================================
+    PODCAST
+    =====================================================
+    */
+
+    function escucharPodcast(titulo) {
+
+        console.log('Reproduciendo:', titulo);
+
+        alert(
+            '🎧 Reproduciendo:\n\n' +
+            titulo +
+            '\n\nEl reproductor estará disponible próximamente.'
+        );
+
+    }
+
+
+    /*
+    =====================================================
+    NEWSLETTER
+    =====================================================
+    */
+
+    function suscribirse(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById('email-newsletter').value;
+
+        alert(
+            '¡Gracias por suscribirte!\n\n' +
+            'Hemos registrado: ' +
+            email
+        );
+
+        event.target.reset();
+
+    }
+
+
+    /*
+    =====================================================
+    REDES SOCIALES
+    =====================================================
+    */
+
+    function redSocial(red) {
+
+        alert(
+            'La página oficial de ' +
+            red +
+            ' estará disponible próximamente.'
+        );
+
+    }
+
+
+    /*
+    =====================================================
+    ESCAPE PARA CERRAR MODAL
+    =====================================================
+    */
+
+    document.addEventListener('keydown', (event) => {
+
+        if (event.key === 'Escape') {
+
+            cerrarBusqueda();
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
